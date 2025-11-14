@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02. Plant Life – Fun Activities</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    html, body{
+        height:100%;
+        overflow:hidden; /* NO SCROLLING ANYWHERE */
+        font-family:"Comic Sans MS", cursive;
+    }
+
+    /* TOP PANEL */
+    .top-bar{
+        width:100%;
+        height:70px;                 /* FIXED height */
+        padding:18px;
+        font-size:28px;
+        font-weight:900;
+        text-align:center;
+
+        background: linear-gradient(135deg, #b4e7c7aa, #89c7e9aa);
+        color:#063b1e;
+    }
+
+    /* MAIN FLEX AREA */
+    .main{
+        height:calc(100% - 70px);    /* EXACT remaining height */
+        display:flex;
+        overflow:hidden;
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar{
+        width:260px;
+        background: linear-gradient(180deg, #b4e7c799, #89c7e999);
+        padding:20px 12px;
+        border-right:3px solid #ffffff33;
+        overflow:hidden;
+    }
+
+    .menu-title{
+        font-size:22px;
+        font-weight:900;
+        color:#073d20;
+        margin-bottom:18px;
+        text-align:center;
+    }
+
+    .menu-btn{
+        width:100%;
+        padding:14px;
+        margin-bottom:14px;
+        border:none;
+        border-radius:10px;
+        background:#ffffffcc;
+        font-size:18px;
+        font-weight:800;
+        cursor:pointer;
+        color:#063b1e;
+        transition:0.20s;
+    }
+
+    .menu-btn:hover,
+    .menu-btn.active{
+        background:#89c7e9;
+        color:#fff;
+        transform:scale(1.03);
+    }
+
+    /* RIGHT PANEL — FIXED SIZE, NO SCROLL */
+    .content-area{
+        flex:1;
+        height:100%;
+        background:#eef8f1;
+        overflow:hidden; /* NO SCROLLING */
+    }
+
+    iframe{
+        width:100%;
+        height:100%;
+        border:none;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- TOP PANEL -->
+<div class="top-bar">02. Plant Life – Fun Activities</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main">
+
+    <!-- LEFT PANEL -->
+    <div class="sidebar">
+        <div class="menu-title">Activities</div>
+
+        <button class="menu-btn active" onclick="loadActivity('True_or_False/program/index.html', this)">
+            True or False
+        </button>
+
+        <button class="menu-btn" onclick="loadActivity('MCQs/program/index.html', this)">
+            MCQs
+        </button>
+
+        <button class="menu-btn" onclick="loadActivity('Fill_in_the_Blanks/program/index.html', this)">
+            Fill in the Blanks
+        </button>
+
+        <button class="menu-btn" onclick="loadActivity('Matching/program/index.html', this)">
+            Matching
+        </button>
+    </div>
+
+    <!-- RIGHT SIDE ACTIVITY SPACE -->
+    <div class="content-area">
+        <iframe id="activityFrame" src="True_or_False/program/index.html"></iframe>
+    </div>
+</div>
+
+<script>
+function loadActivity(path, btn){
+    document.getElementById("activityFrame").src = path;
+
+    document.querySelectorAll(".menu-btn").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+}
+</script>
+
+</body>
+</html>
+
+

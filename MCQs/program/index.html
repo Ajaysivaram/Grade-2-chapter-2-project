@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plants MCQ – Video Background</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  height:100%;
+  font-family:"Comic Sans MS",cursive;
+  overflow:hidden;
+  color:white;
+}
+
+/* 🔥 Fullscreen background video */
+#bgVideo{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+
+/* Dark overlay */
+#overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+  z-index:-1;
+}
+
+/* 🟩 Wider Transparent Background */
+.stage{
+  position:absolute;
+  top:46%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:82%;
+  max-width:760px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  text-align:center;
+
+  padding:22px 20px;
+  background:rgba(0,0,0,0.28);
+  backdrop-filter:blur(8px);
+  border-radius:20px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.35);
+}
+
+/* Progress Text */
+.progress{
+  font-size:22px;
+  font-weight:bold;
+  text-shadow:0 4px 10px black;
+}
+
+/* Slide container */
+.viewport{
+  width:100%;
+  overflow:hidden;
+}
+
+.slides{
+  display:flex;
+  transition:0.45s ease-in-out;
+}
+
+.slide{
+  min-width:100%;
+  opacity:0;
+  transform:translateX(30px);
+  transition:opacity 0.45s, transform 0.45s;
+}
+
+.slide.active{
+  opacity:1;
+  transform:translateX(0);
+}
+
+/* Image row */
+.image-row{
+  width:100%;
+  max-width:720px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.side-btn{
+  background:white;
+  color:#333;
+  border:none;
+  padding:14px 18px;
+  font-size:24px;
+  font-weight:bold;
+  border-radius:50%;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,0.45);
+}
+
+.side-btn:hover{
+  transform:scale(1.15);
+}
+
+.main-image{
+  width:100%;
+  max-width:550px;
+  height:220px;
+  object-fit:cover;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.55);
+}
+
+/* Question */
+.question{
+  font-size:26px;
+  font-weight:bold;
+  text-shadow:0 4px 10px black;
+  margin-bottom:18px;   /* ⭐ Space between question & options */
+}
+
+/* Highlight answer */
+.filled{
+  color:yellow;
+  font-weight:bold;
+}
+
+/* Options */
+.options{
+  width:100%;
+  max-width:720px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.opt{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px;
+  background:rgba(255,255,255,0.12);
+  border:2px solid transparent;
+  border-radius:12px;
+  cursor:pointer;
+  color:white;
+}
+
+.opt img{
+  width:70px;
+  height:55px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.opt.correct{
+  background:rgba(0,255,0,0.20);
+  border-color:#3bb54a;
+}
+
+.opt.wrong{
+  background:rgba(255,0,0,0.20);
+  border-color:#e04444;
+}
+
+/* Feedback */
+.feedback{
+  height:24px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.feedback.ok{ color:#b9ffb9; }
+.feedback.bad{ color:#ffb6b6; }
+
+/* Blast animation */
+@keyframes blast {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); box-shadow:0 0 25px rgba(255,255,0,1); }
+  100% { transform: scale(1); }
+}
+.blast-effect{
+  animation: blast 0.45s ease-out;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop playsinline id="bgVideo">
+  <source src="../assets/background.mp4" type="video/mp4">
+</video>
+
+<!-- ⭐ JERK-FREE SMOOTH LOOP FIX -->
+<script>
+const video = document.getElementById("bgVideo");
+video.addEventListener("ended", function() {
+  this.currentTime = 0.001;
+  this.play();
+});
+</script>
+
+<div id="overlay"></div>
+
+<!-- MAIN CONTENT -->
+<div class="stage">
+
+  <div class="progress" id="progress">Question 1 of 5</div>
+
+  <div class="viewport">
+    <div class="slides" id="slides">
+
+      <!-- SLIDE 1 -->
+      <section class="slide active">
+        <div class="image-row">
+          <button class="side-btn prev">←</button>
+          <img class="main-image" src="../assets/carrot.jpg">
+          <button class="side-btn next">→</button>
+        </div>
+
+        <div class="question">1. Carrot is a __________</div>
+
+        <div class="options">
+          <button class="opt" data-correct="false"><img src="../assets/stem.jpg">stem</button>
+          <button class="opt" data-correct="false"><img src="../assets/flower.jpg">flower</button>
+          <button class="opt" data-correct="false"><img src="../assets/leaf.png">leaf</button>
+          <button class="opt" data-correct="true"><img src="../assets/root.png">root</button>
+        </div>
+
+        <div class="feedback"></div>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide">
+        <div class="image-row">
+          <button class="side-btn prev">←</button>
+          <img class="main-image" src="../assets/broccoli.png">
+          <button class="side-btn next">→</button>
+        </div>
+
+        <div class="question">2. Broccoli is a __________</div>
+
+        <div class="options">
+          <button class="opt" data-correct="false"><img src="../assets/stem.jpg">stem</button>
+          <button class="opt" data-correct="false"><img src="../assets/root.png">root</button>
+          <button class="opt" data-correct="true"><img src="../assets/flower.jpg">flower</button>
+          <button class="opt" data-correct="false"><img src="../assets/leaf.png">leaf</button>
+        </div>
+
+        <div class="feedback"></div>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide">
+        <div class="image-row">
+          <button class="side-btn prev">←</button>
+          <img class="main-image" src="../assets/clothe.jpg">
+          <button class="side-btn next">→</button>
+        </div>
+
+        <div class="question">3. We need __________ to make cloth.</div>
+
+        <div class="options">
+          <button class="opt" data-correct="true"><img src="../assets/fibre.jpg">fibre</button>
+          <button class="opt" data-correct="false"><img src="../assets/gum.jpg">gum</button>
+          <button class="opt" data-correct="false"><img src="../assets/rubber.jpg">rubber</button>
+          <button class="opt" data-correct="false"><img src="../assets/paper.jpg">paper</button>
+        </div>
+
+        <div class="feedback"></div>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide">
+        <div class="image-row">
+          <button class="side-btn prev">←</button>
+          <img class="main-image" src="../assets/plants.jpg">
+          <button class="side-btn next">→</button>
+        </div>
+
+        <div class="question">4. Plants with weak stems that need support are called __________</div>
+
+        <div class="options">
+          <button class="opt" data-correct="false"><img src="../assets/trees.jpg">trees</button>
+          <button class="opt" data-correct="true"><img src="../assets/climbers.jpg">climbers</button>
+          <button class="opt" data-correct="false"><img src="../assets/herbs.jpg">herbs</button>
+          <button class="opt" data-correct="false"><img src="../assets/shrubs.jpg">shrubs</button>
+        </div>
+
+        <div class="feedback"></div>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide">
+        <div class="image-row">
+          <button class="side-btn prev">←</button>
+          <img class="main-image" src="../assets/mint.jpg">
+          <button class="side-btn next">→</button>
+        </div>
+
+        <div class="question">5. Mint is an example of a __________</div>
+
+        <div class="options">
+          <button class="opt" data-correct="false"><img src="../assets/climbers.jpg">climber</button>
+          <button class="opt" data-correct="true"><img src="../assets/herbs.jpg">herb</button>
+          <button class="opt" data-correct="false"><img src="../assets/plants.jpg">creeper</button>
+          <button class="opt" data-correct="false"><img src="../assets/shrubs.jpg">shrub</button>
+        </div>
+
+        <div class="feedback"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- Sounds -->
+<audio id="correctSound" src="../assets/success-340660.mp3"></audio>
+<audio id="wrongSound" src="../assets/error-126627.mp3"></audio>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0"></script>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+const slidesContainer = document.getElementById("slides");
+const total = slides.length;
+
+function updateUI(){
+  slides.forEach(s => s.classList.remove("active"));
+  slides[index].classList.add("active");
+
+  slidesContainer.style.transform = `translateX(${-index * 100}%)`;
+  document.getElementById("progress").textContent =
+    `Question ${index+1} of ${total}`;
+}
+
+/* Navigation buttons */
+document.querySelectorAll(".side-btn.prev").forEach(btn=>{
+  btn.onclick = ()=>{ if(index>0){ index--; updateUI(); } };
+});
+document.querySelectorAll(".side-btn.next").forEach(btn=>{
+  btn.onclick = ()=>{ if(index<total-1){ index++; updateUI(); } };
+});
+
+/* Option click */
+document.querySelectorAll(".opt").forEach(opt=>{
+  opt.onclick = ()=>{
+
+    const correct = opt.dataset.correct === "true";
+    const opts = opt.parentElement.querySelectorAll(".opt");
+    const fb = opt.parentElement.nextElementSibling;
+    const questionEl = opt.closest(".slide").querySelector(".question");
+    const answerText = opt.textContent.trim();
+
+    opts.forEach(o=>o.classList.remove("correct","wrong","blast-effect"));
+
+    if(correct){
+      opt.classList.add("correct","blast-effect");
+      fb.textContent = "✔ Correct!";
+      fb.className = "feedback ok";
+      correctSound.play();
+
+      /* Fill the blank */
+      questionEl.innerHTML = questionEl.innerHTML.replace(
+        "__________",
+        `<span class="filled">${answerText}</span>`
+      );
+
+      /* Confetti */
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+
+      /* Auto-next */
+      setTimeout(()=>{
+        if(index<total-1){ index++; updateUI(); }
+      },700);
+
+    } else {
+      opt.classList.add("wrong");
+      fb.textContent = "✘ Try again";
+      fb.className = "feedback bad";
+      wrongSound.play();
+    }
+  };
+});
+
+updateUI();
+</script>
+
+</body>
+</html>
