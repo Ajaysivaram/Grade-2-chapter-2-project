@@ -10,55 +10,39 @@
         margin: 0; padding: 0;
         height: 100%; overflow: hidden;
         font-family: "Comic Sans MS", cursive;
+
+        background-image: url("../assets/background3.png");
+        background-size: cover;
+        background-position: center;
     }
 
-    /* Background Video */
-    #bgVideo {
-        position: fixed;
-        inset: 0;
-        width: 100%; height: 100%;
-        object-fit: cover;
-        filter: brightness(0.55);
-        z-index: 0;
-    }
-
-    .dim {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.28);
-        z-index: 1;
-    }
-
+    /* Title */
     .main-title {
-        position: relative;
-        z-index: 3;
         text-align: center;
-        color: #fff;
+        margin-top: 20px;
         font-size: 42px;
         font-weight: 900;
-        margin-top: 25px;
-        text-shadow: 0 4px 16px #000;
-    }
-
-    .slide-container {
-        position: relative;
-        z-index: 2;
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        padding-top: 70px;
-    }
-
-    .glass-box {
-        width: 65%;                 /* REDUCED — NO EMPTY SPACE */
-        max-width: 680px;           /* NARROWER NOW */
-        padding: 25px;
-        border-radius: 18px;
-        background: rgba(255,255,255,0.10);
-        backdrop-filter: blur(10px);
         color: white;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        text-shadow: 0 4px 14px black;
+    }
+
+    /* Glass box */
+    .glass-box {
+        position: absolute;
+        top: 55%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        padding: 25px;
+        width: max-content;
+
+        background: rgba(255,255,255,0.18);
+        backdrop-filter: blur(12px);
+        border-radius: 18px;
+        border: 2px solid rgba(255,255,255,0.35);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+        text-align: center;
+        color: white;
     }
 
     /* Image */
@@ -67,174 +51,170 @@
         height: 140px;
         object-fit: cover;
         border-radius: 14px;
-        display: block;
-        margin: 0 auto 15px auto;
         box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        margin-bottom: 15px;
     }
 
-    /* Number + Question in one row */
+    /* Question row */
     .q-row {
         display: flex;
-        align-items: center;
         justify-content: center;
-        gap: 18px;
-        margin-bottom: 20px;
+        gap: 12px;
+        margin-bottom: 10px;
     }
 
     .q-number {
         font-size: 32px;
         font-weight: 900;
-        color: #ffffff;  /* SAME COLOR AS QUESTION */
-        width: 55px;
-        text-align: right;
         text-shadow: 0 4px 12px black;
     }
 
     .question {
         font-size: 28px;
-        font-weight: 600;
+        font-weight: 700;
         max-width: 480px;
         text-align: left;
+        text-shadow: 0 3px 10px black;
     }
 
     .filled { 
-        color: #ffeb3b; 
+        color: yellow; 
         font-weight: 900; 
     }
 
+    /* Input */
     .input-row {
         display: flex;
         justify-content: center;
-        align-items: center;
-        gap: 15px;
+        gap: 12px;
+        margin-top: 10px;
     }
 
     input {
         padding: 12px;
         font-size: 26px;
         font-weight: 900;
-        width: 50%;
+        width: 55%;
         border-radius: 10px;
         text-align: center;
         border: none;
+        background: rgba(255,255,255,0.92);
     }
 
     .check-btn {
         padding: 12px 22px;
-        font-size: 22px;
-        font-weight: 800;
-        border-radius: 10px;
         background: #007bff;
-        color: #fff;
         border: none;
+        border-radius: 10px;
+        font-size: 22px;
+        font-weight: 900;
+        color: white;
         cursor: pointer;
     }
 
+    /* Feedback */
     .feedback {
         margin-top: 10px;
-        font-size: 22px;
+        font-size: 26px;
         font-weight: 900;
         min-height: 32px;
-        text-align: center;
+        text-shadow: 0 5px 12px black;
     }
 
-    .shake { animation: shakeAnim 0.35s; }
-    @keyframes shakeAnim {
-        20% { transform: translateX(-6px); }
-        40% { transform: translateX(6px); }
-        60% { transform: translateX(-6px); }
-        80% { transform: translateX(6px); }
-    }
-
+    /* Navigation */
     .nav {
-        margin-top: 20px;
-        text-align: center;
+        margin-top: 18px;
     }
 
     .btn {
         padding: 12px 20px;
         font-size: 22px;
         border-radius: 10px;
-        font-weight: 800;
+        font-weight: 900;
         border: none;
+        margin: 0 10px;
         cursor: pointer;
         color: white;
-        margin: 0 10px;
     }
 
     .prev-btn { background:#16a34a; }
     .next-btn { background:#ff7a18; }
 
-    /* Confetti */
-    .particle {
-        position: fixed;
+    /* ⭐ ALWAYS outside the glass box (right side) */
+    .volume-box {
+        position: absolute;
+        top: 50%;
+        right: 40px;
+        transform: translateY(-50%);
+        
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
         z-index: 9999;
-        border-radius: 50%;
-        animation: fly linear forwards;
     }
 
-    @keyframes fly {
-        to {
-            transform: translate(var(--tx), var(--ty)) rotate(720deg);
-            opacity: 0;
-        }
+    /* Vertical slider */
+    .volume-slider {
+        appearance: slider-vertical;
+        writing-mode: bt-lr;
+        width: 22px;
+        height: 150px;
+        cursor: pointer;
+        accent-color: white;
     }
 
-    /* Wrong pop */
-    .wrong-dot {
-        position: fixed;
-        width: 14px;
-        height: 14px;
-        background: red;
-        border-radius: 50%;
-        animation: pop 0.5s ease-out forwards;
+    /* Speaker emoji */
+    .speaker-emoji {
+        font-size: 42px;
+        color: white;
+        cursor: pointer;
+        user-select: none;
+        filter: drop-shadow(0 0 8px black);
+        transition: 0.15s ease;
     }
-    @keyframes pop {
-        to {
-            transform: scale(3);
-            opacity: 0;
-        }
+
+    .speaker-emoji:active {
+        transform: scale(0.85);
     }
 </style>
 </head>
 
 <body>
 
-<!-- Background video -->
-<video id="bgVideo" autoplay muted loop>
-    <source src="../assets/background.mp4" type="video/mp4">
-</video>
-<div class="dim"></div>
-
 <div class="main-title">Fill in the Blanks</div>
 
-<div class="slide-container">
-    <div class="glass-box">
+<!-- Glass Box -->
+<div class="glass-box">
 
-        <img id="qImg" class="q-img">
+    <img id="qImg" class="q-img">
 
-        <!-- QUESTION NUMBER + QUESTION -->
-        <div class="q-row">
-            <div id="qNum" class="q-number">1.</div>   <!-- ADDED DOT -->
-            <div id="qText" class="question">Loading...</div>
-        </div>
-
-        <div class="input-row">
-            <input id="answerBox" type="text" placeholder="TYPE HERE">
-            <button class="check-btn" id="checkBtn">Check</button>
-        </div>
-
-        <div id="feedback" class="feedback"></div>
-
-        <div class="nav">
-            <button class="btn prev-btn" id="prevBtn">⬅ Previous</button>
-            <button class="btn next-btn" id="nextBtn">Next ➡</button>
-        </div>
-
+    <div class="q-row">
+        <div id="qNum" class="q-number">1.</div>
+        <div id="qText" class="question">Loading...</div>
     </div>
+
+    <div class="input-row">
+        <input id="answerBox" placeholder="TYPE HERE" />
+        <button class="check-btn" id="checkBtn">Check</button>
+    </div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <div class="nav">
+        <button class="btn prev-btn" id="prevBtn">⬅ Previous</button>
+        <button class="btn next-btn" id="nextBtn">Next ➡</button>
+    </div>
+
 </div>
 
-<!-- AUDIOS -->
+<!-- ⭐ OUTSIDE glass box -->
+<div class="volume-box">
+    <input id="volumeControl" type="range" class="volume-slider" min="0" max="1" step="0.01" value="0.70">
+    <div id="speaker" class="speaker-emoji">🔊</div>
+</div>
+
+<!-- Audio -->
 <audio id="typeSound" src="../assets/type.mp3"></audio>
 <audio id="soundCorrect" src="../assets/success-340660.mp3"></audio>
 <audio id="soundWrong" src="../assets/error-126627.mp3"></audio>
@@ -251,130 +231,108 @@ const QUESTIONS = [
 
 let current = 0;
 
-/* ELEMENTS */
-const qNum = document.getElementById("qNum");
-const qText = document.getElementById("qText");
-const qImg = document.getElementById("qImg");
-const answerBox = document.getElementById("answerBox");
-const feedback = document.getElementById("feedback");
-const typeSound = document.getElementById("typeSound");
 const voice = document.getElementById("voice");
-const sCorrect = document.getElementById("soundCorrect");
-const sWrong = document.getElementById("soundWrong");
+const volumeControl = document.getElementById("volumeControl");
+const speaker = document.getElementById("speaker");
 
-/* LOAD QUESTION */
-function loadQuestion() {
-    const item = QUESTIONS[current];
+voice.volume = 0.70;
+volumeControl.oninput = () => voice.volume = volumeControl.value;
 
-    qImg.src = item.img;
-    qNum.textContent = (current + 1) + ".";   /* WITH DOT */
-    qText.innerHTML = item.q;
+/* MUTE / UNMUTE */
+let isMuted = false;
 
-    feedback.textContent = "";
-    answerBox.value = "";
+speaker.onclick = () => {
+    isMuted = !isMuted;
 
-    setTimeout(() => readQuestion(), 250);
-    answerBox.focus();
-}
-loadQuestion();
-
-/* READ QUESTION */
-function readQuestion() {
-    const spoken = QUESTIONS[current].q.replace("____", "blank");
-    voice.src = `https://api.streamelements.com/kappa/v2/speech?voice=Joanna&text=${encodeURIComponent(spoken)}`;
-    voice.play();
-}
-
-/* TYPING SOUND + CAPITAL LETTERS */
-answerBox.addEventListener("input", () => {
-    answerBox.value = answerBox.value.toUpperCase();
-    typeSound.currentTime = 0;
-    typeSound.play();
-});
-
-/* CONFETTI */
-function confetti() {
-    const colors = ["#ff3b3b","#00ff88","#ffaa00","#66aaff","#ff55ff"];
-    const corners = ["tl","tr","bl","br"];
-    const vw = window.innerWidth, vh = window.innerHeight;
-
-    corners.forEach(c => {
-        for (let i=0; i<20; i++){
-            let p = document.createElement("div");
-            p.className = "particle";
-            p.style.width = p.style.height = (6+Math.random()*10)+"px";
-            p.style.background = colors[Math.floor(Math.random()*colors.length)];
-
-            p.style.left = c.includes("t") ? "0px" : vw+"px";
-            p.style.top = c.includes("t") ? "0px" : vh+"px";
-
-            let tx = (c.includes("t") ? 1 : -1)*(200+Math.random()*600);
-            let ty = (c.includes("l") ? 1 : -1)*(200+Math.random()*600);
-
-            p.style.setProperty("--tx", tx+"px");
-            p.style.setProperty("--ty", ty+"px");
-
-            document.body.appendChild(p);
-            setTimeout(()=>p.remove(),2000);
-        }
-    });
-}
-
-/* WRONG BURST */
-function wrongBurst() {
-    let d = document.createElement("div");
-    d.className = "wrong-dot";
-    d.style.left = (window.innerWidth/2)+"px";
-    d.style.top = (window.innerHeight/2)+"px";
-    document.body.appendChild(d);
-    setTimeout(()=>d.remove(),400);
-}
-
-/* CHECK ANSWER */
-document.getElementById("checkBtn").onclick = () => {
-    let given = answerBox.value.trim().toUpperCase();
-    let correct = QUESTIONS[current].ans;
-
-    if (given === correct) {
-        qText.innerHTML = QUESTIONS[current].q.replace("____", `<span class='filled'>${correct}</span>`);
-        feedback.textContent = "✔ CORRECT!";
-        feedback.style.color = "#00ff88";
-
-        sCorrect.play();
-        confetti();
-
-        setTimeout(() => {
-            if (current < QUESTIONS.length - 1) {
-                current++;
-                loadQuestion();
-            } else feedback.textContent = "🎉 All questions completed!";
-        }, 900);
-
+    if (isMuted) {
+        voice.muted = true;
+        speaker.textContent = "🔇";
     } else {
-        feedback.textContent = "❌ WRONG!";
-        feedback.style.color = "#ff4444";
-
-        sWrong.play();
-        wrongBurst();
-
-        answerBox.classList.add("shake");
-        setTimeout(() => answerBox.classList.remove("shake"), 350);
+        voice.muted = false;
+        speaker.textContent = "🔊";
+        voice.play();
     }
 };
 
-/* NAVIGATION */
+function loadQuestion() {
+    let item = QUESTIONS[current];
+
+    document.getElementById("qImg").src = item.img;
+    document.getElementById("qNum").textContent = (current+1) + ".";
+    document.getElementById("qText").innerHTML = item.q;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("answerBox").value = "";
+
+    speakQuestion();
+}
+
+/* SPEAK WITHOUT UNDERSCORES */
+function speakQuestion() {
+    let q = QUESTIONS[current].q;
+
+    let cleaned = q.replace(/_+/g, "").trim();
+
+    voice.src =
+      `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encodeURIComponent(cleaned)}`;
+    voice.play();
+}
+
+document.getElementById("answerBox").addEventListener("input", () => {
+    let box = document.getElementById("answerBox");
+    box.value = box.value.toUpperCase();
+
+    let ts = document.getElementById("typeSound");
+    ts.currentTime = 0;
+    ts.play();
+});
+
+document.getElementById("checkBtn").onclick = () => {
+    let given = document.getElementById("answerBox").value.trim().toUpperCase();
+    let correct = QUESTIONS[current].ans;
+
+    let feedback = document.getElementById("feedback");
+
+    if (given === correct) {
+        feedback.textContent = "✔ CORRECT!";
+        feedback.style.color = "#00ff88";
+
+        document.getElementById("qText").innerHTML =
+            QUESTIONS[current].q.replace("____", `<span class='filled'>${correct}</span>`);
+
+        document.getElementById("soundCorrect").play();
+
+        setTimeout(() => {
+            if (current < QUESTIONS.length-1) {
+                current++;
+                loadQuestion();
+            } else {
+                feedback.textContent = "🎉 All questions completed!";
+            }
+        }, 900);
+    } 
+    else {
+        feedback.textContent = "❌ WRONG!";
+        feedback.style.color = "#ff4a4a";
+        document.getElementById("soundWrong").play();
+    }
+};
+
 document.getElementById("nextBtn").onclick = () => {
-    if (current < QUESTIONS.length - 1) {
+    if (current < QUESTIONS.length-1) {
         current++;
         loadQuestion();
     }
 };
+
 document.getElementById("prevBtn").onclick = () => {
     if (current > 0) {
         current--;
         loadQuestion();
     }
 };
+
+loadQuestion();
 </script>
 
 </body>

@@ -8,24 +8,19 @@
 <style>
   html,body{
     height:100%;margin:0;font-family:"Comic Sans MS",cursive;
-    overflow:hidden;background:#000;
+    overflow:hidden;
+
+    background-image:url("../assets/background1.png");
+    background-size:cover;
+    background-position:center;
   }
 
-  /* Background video */
-  .bg-video{position:fixed;inset:0;z-index:0;pointer-events:none}
-  .bg-video video{
-    width:100%;height:100%;object-fit:cover;
-    filter:brightness(0.55);
-  }
-
-  /* Dim layer */
   .bg-dim{
     position:fixed;inset:0;
     background:rgba(0,0,0,0.30);
     z-index:1;pointer-events:none;
   }
 
-  /* Main content */
   .content{
     position:relative;z-index:2;
     height:100%;width:100%;
@@ -35,29 +30,22 @@
     box-sizing:border-box;
   }
 
-  /* Heading */
   .title{
     color:#fff;font-size:34px;font-weight:900;
     margin-bottom:35px;
     text-shadow:0 4px 14px #000;
   }
 
-  /* Question number */
-  .q-num{
-    color:#fff;font-size:22px;font-weight:900;
-    margin-bottom:10px;
-    text-shadow:0 4px 10px #000;
-  }
-
-  /* Question text */
-  .question{
-    color:#fff;font-size:32px;font-weight:800;
-    max-width:900px;line-height:1.2;
+  /* Number + Question same line */
+  .question-line{
+    font-size:32px;
+    font-weight:800;
+    color:white;
+    text-shadow:0 8px 22px black;
     margin-bottom:25px;
-    text-shadow:0 10px 24px rgba(0,0,0,0.6);
+    max-width:900px;
   }
 
-  /* True/False buttons */
   .tf-row{
     display:flex;gap:60px;justify-content:center;align-items:center;
   }
@@ -65,66 +53,105 @@
   .tf-btn{
     background:transparent;border:0;
     cursor:pointer;width:170px;height:170px;
-    transition:transform .18s ease, filter .2s ease;
+    transition:transform .18s, filter .2s;
   }
   .tf-btn img{
-    width:100%;height:100%;object-fit:contain;pointer-events:none;
+    width:100%;height:100%;pointer-events:none;
   }
+
   .tf-btn:active{transform:scale(.95)}
   .correct img{ filter:drop-shadow(0 0 30px #00ff88); }
   .wrong img{ filter:drop-shadow(0 0 30px #ff3b3b); }
 
-  /* Navigation buttons */
   .nav{
     margin-top:25px;
     width:100%;max-width:900px;
     display:flex;justify-content:space-between;
   }
-  .btn{
-    padding:10px 18px;font-size:20px;
-    font-weight:800;border-radius:10px;border:0;
-    cursor:pointer;color:#fff;
-  }
-  .prev{background:#16a34a}
-  .prev:hover{background:#1fb254}
-  .next{background:#ff7a18}
-  .next:hover{background:#ff9345}
 
-  /* feedback */
+  .btn{
+    padding:10px 18px;
+    font-size:20px;
+    font-weight:800;
+    border-radius:10px;
+    border:0;
+    cursor:pointer;
+    color:#fff;
+  }
+
+  .prev{background:#16a34a}
+  .next{background:#ff7a18}
+
   .feedback{
     min-height:36px;margin-top:10px;
     color:#fff;font-size:22px;font-weight:800;
     text-shadow:0 4px 10px #000;
   }
 
-  /* Confetti */
   .particle{
     position:fixed;z-index:9999;pointer-events:none;
     border-radius:2px;
     animation:fly linear forwards;
   }
+
   @keyframes fly{
     to{transform:translate(var(--tx),var(--ty)) rotate(720deg);opacity:0}
   }
+
+  /* ⭐ VOLUME BOX RIGHT SIDE */
+  .volume-box{
+    position:fixed;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:9999;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+
+  /* ⭐ TRUE VERTICAL SLIDER */
+  .volume-slider{
+    appearance: slider-vertical;
+    writing-mode: bt-lr;
+    width:20px;
+    height:150px;
+    cursor:pointer;
+  }
+
+  /* ⭐ SPEAKER EMOJI */
+  .speaker-emoji{
+    font-size:42px;
+    color:white;
+    cursor:pointer;
+    user-select:none;
+    filter: drop-shadow(0 0 10px black);
+    transition:0.15s;
+  }
+  .speaker-emoji:active{
+    transform:scale(0.85);
+  }
+
 </style>
 </head>
 
 <body>
 
-<!-- Background video -->
-<div class="bg-video">
-  <video id="bgvid" autoplay muted loop playsinline>
-    <source src="../assets/background.mp4" type="video/mp4">
-  </video>
-</div>
 <div class="bg-dim"></div>
+
+<!-- ⭐ VOLUME BOX (Slider + Speaker) -->
+<div class="volume-box">
+    <input id="volumeControl" type="range" min="0" max="100" value="70" class="volume-slider">
+    <div id="speakerBtn" class="speaker-emoji">🔊</div>
+</div>
 
 <div class="content">
 
   <div class="title">TRUE or FALSE</div>
 
-  <div class="q-num" id="qNum">Question 1</div>
-  <div class="question" id="questionText">Loading…</div>
+  <div class="question-line" id="questionLine">1. Loading...</div>
 
   <div class="tf-row">
     <button id="trueBtn" class="tf-btn"><img src="../assets/true.png"></button>
@@ -137,15 +164,14 @@
     <button id="prevBtn" class="btn prev">⬅ Previous</button>
     <button id="nextBtn" class="btn next">Next ➡</button>
   </div>
+
 </div>
 
-<!-- Sounds -->
 <audio id="soundCorrect" src="../assets/success-340660.mp3"></audio>
 <audio id="soundWrong" src="../assets/error-126627.mp3"></audio>
 <audio id="voice"></audio>
 
 <script>
-/* Final questions */
 const QUESTIONS = [
   { text: "Roots transport food and water to all the parts of a plant.", answer: "true" },
   { text: "Trees have a soft stem.", answer: "false" },
@@ -154,8 +180,7 @@ const QUESTIONS = [
   { text: "Tulsi is a medicinal plant.", answer: "true" }
 ];
 
-const qNum = document.getElementById("qNum");
-const questionText = document.getElementById("questionText");
+const questionLine = document.getElementById("questionLine");
 const trueBtn = document.getElementById("trueBtn");
 const falseBtn = document.getElementById("falseBtn");
 const feedback = document.getElementById("feedback");
@@ -164,21 +189,24 @@ const nextBtn = document.getElementById("nextBtn");
 const soundCorrect = document.getElementById("soundCorrect");
 const soundWrong = document.getElementById("soundWrong");
 const voice = document.getElementById("voice");
+const volumeControl = document.getElementById("volumeControl");
+const speakerBtn = document.getElementById("speakerBtn");
 
 let current = 0;
 let lock = false;
+let isMuted = false;
 
-/* AUTO READ FUNCTION */
+/* ⭐ British voice reader */
 function readQuestion(text){
+  let clean = text; // no underscores here
   voice.src =
-    `https://api.streamelements.com/kappa/v2/speech?voice=Joanna&text=${encodeURIComponent(text)}`;
+    `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encodeURIComponent(clean)}`;
+  voice.volume = volumeControl.value / 100;
   voice.play();
 }
 
-/* Render question */
 function render(i){
-  qNum.textContent = `Question ${i+1}`;
-  questionText.textContent = QUESTIONS[i].text;
+  questionLine.textContent = `${i+1}. ${QUESTIONS[i].text}`;
   feedback.textContent = '';
 
   trueBtn.classList.remove("correct","wrong");
@@ -188,16 +216,13 @@ function render(i){
   nextBtn.style.visibility = i === QUESTIONS.length - 1 ? "hidden" : "visible";
   lock = false;
 
-  /* READ THE QUESTION HERE */
-  readQuestion(QUESTIONS[i].text);
+  if (!isMuted) readQuestion(QUESTIONS[i].text);
 }
 
-/* Confetti */
 function confettiBlast(){
   const colors = ["#ff3b3b","#00ff88","#ffaa00","#66aaff","#ff55ff","#ffffff"];
   const corners = ["tl","tr","bl","br"];
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
+  const vw = window.innerWidth, vh = window.innerHeight;
 
   corners.forEach(corner => {
     for(let i=0;i<28;i++){
@@ -232,9 +257,9 @@ function confettiBlast(){
   });
 }
 
-/* handle answer */
 function check(btn,value){
   if(lock) return;
+
   const correct = QUESTIONS[current].answer;
 
   if(value === correct){
@@ -242,6 +267,7 @@ function check(btn,value){
     feedback.textContent="Correct! 🎉";
     soundCorrect.play();
     confettiBlast();
+
     lock = true;
 
     setTimeout(()=>{
@@ -257,8 +283,8 @@ function check(btn,value){
     btn.classList.add("wrong");
     feedback.textContent="❌ Try Again!";
     soundWrong.play();
-    lock = true;
 
+    lock = true;
     setTimeout(()=>{
       btn.classList.remove("wrong");
       feedback.textContent="";
@@ -267,10 +293,26 @@ function check(btn,value){
   }
 }
 
+/* ⭐ Button events */
 trueBtn.addEventListener("click",()=>check(trueBtn,"true"));
 falseBtn.addEventListener("click",()=>check(falseBtn,"false"));
 prevBtn.addEventListener("click",()=>{ if(current>0){ current--; render(current);} });
 nextBtn.addEventListener("click",()=>{ if(current<QUESTIONS.length-1){ current++; render(current);} });
+
+/* ⭐ Volume slider */
+volumeControl.addEventListener("input", () => {
+  voice.volume = volumeControl.value / 100;
+});
+
+/* ⭐ Mute / Unmute Toggle */
+speakerBtn.onclick = () => {
+  isMuted = !isMuted;
+  voice.muted = isMuted;
+
+  speakerBtn.textContent = isMuted ? "🔇" : "🔊";
+
+  if (!isMuted) readQuestion(QUESTIONS[current].text);
+};
 
 render(0);
 </script>

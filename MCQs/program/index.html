@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Plants MCQ – Video Background</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plants MCQ – Background Image</title>
 
 <style>
 html,body{
@@ -13,205 +13,180 @@ html,body{
   font-family:"Comic Sans MS",cursive;
   overflow:hidden;
   color:white;
+
+  background-image:url("../assets/background4.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
 }
 
-/* 🔥 Fullscreen background video */
-#bgVideo{
-  position:fixed;
-  top:0;left:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  z-index:-2;
-}
-
-/* Dark overlay */
-#overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.35);
-  z-index:-1;
-}
-
-/* 🟩 Wider Transparent Background */
-.stage{
+/* MAIN CONTAINER – moved DOWN */
+.container{
   position:absolute;
-  top:46%;
+  top:52%;
   left:50%;
   transform:translate(-50%,-50%);
-  width:82%;
-  max-width:760px;
+  width:86%;
+  max-width:820px;
+  text-align:center;
+}
+
+.progress{
+  font-size:24px;
+  font-weight:bold;
+  text-shadow:0 4px 10px black;
+  margin-bottom:16px;
+}
+
+/* GLASS CARD */
+.glass-card{
+  margin: 0 auto;
+  width:100%;
+  max-width:720px;
+
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(8px);
+  border-radius:16px;
+
+  padding:14px 16px;
+  box-shadow:0 12px 34px rgba(0,0,0,0.45);
+
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:18px;
-  text-align:center;
-
-  padding:22px 20px;
-  background:rgba(0,0,0,0.28);
-  backdrop-filter:blur(8px);
-  border-radius:20px;
-  box-shadow:0 8px 30px rgba(0,0,0,0.35);
+  gap:10px;
 }
 
-/* Progress Text */
-.progress{
-  font-size:22px;
-  font-weight:bold;
-  text-shadow:0 4px 10px black;
-}
-
-/* Slide container */
-.viewport{
+/* IMAGE */
+.card-image{
   width:100%;
-  overflow:hidden;
-}
-
-.slides{
-  display:flex;
-  transition:0.45s ease-in-out;
-}
-
-.slide{
-  min-width:100%;
-  opacity:0;
-  transform:translateX(30px);
-  transition:opacity 0.45s, transform 0.45s;
-}
-
-.slide.active{
-  opacity:1;
-  transform:translateX(0);
-}
-
-/* Image row */
-.image-row{
-  width:100%;
-  max-width:720px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.side-btn{
-  background:white;
-  color:#333;
-  border:none;
-  padding:14px 18px;
-  font-size:24px;
-  font-weight:bold;
-  border-radius:50%;
-  cursor:pointer;
-  box-shadow:0 6px 20px rgba(0,0,0,0.45);
-}
-
-.side-btn:hover{
-  transform:scale(1.15);
-}
-
-.main-image{
-  width:100%;
-  max-width:550px;
-  height:220px;
+  max-width:520px;
+  height:200px;
   object-fit:cover;
-  border-radius:14px;
+  border-radius:12px;
   box-shadow:0 8px 20px rgba(0,0,0,0.55);
 }
 
-/* Question */
 .question{
-  font-size:26px;
-  font-weight:bold;
-  text-shadow:0 4px 10px black;
-  margin-bottom:18px;   /* ⭐ Space between question & options */
+  font-size:24px;
+  font-weight:900;
+  color:white;
+  text-shadow:0 0 10px black;
+  margin:10px 0 6px 0;
 }
 
-/* Highlight answer */
-.filled{
-  color:yellow;
-  font-weight:bold;
-}
-
-/* Options */
 .options{
   width:100%;
-  max-width:720px;
+  max-width:620px;
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:12px;
+  gap:10px;
 }
 
 .opt{
   display:flex;
   align-items:center;
   gap:10px;
-  padding:10px;
-  background:rgba(255,255,255,0.12);
-  border:2px solid transparent;
+  padding:12px;
+
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(4px);
+  border:2px solid rgba(255,255,255,0.18);
   border-radius:12px;
+
   cursor:pointer;
   color:white;
+  font-size:18px;
+  font-weight:bold;
+
+  box-shadow:0 6px 18px rgba(0,0,0,0.35);
+}
+
+.opt:hover{
+  transform:scale(1.03);
 }
 
 .opt img{
-  width:70px;
-  height:55px;
+  width:65px;
+  height:50px;
   object-fit:cover;
   border-radius:10px;
 }
 
 .opt.correct{
-  background:rgba(0,255,0,0.20);
+  background:rgba(0,255,0,0.30);
   border-color:#3bb54a;
 }
 
 .opt.wrong{
-  background:rgba(255,0,0,0.20);
+  background:rgba(255,0,0,0.30);
   border-color:#e04444;
 }
 
-/* Feedback */
 .feedback{
-  height:24px;
+  height:30px;
+  font-size:24px;
+  font-weight:900;
+  text-shadow:0 0 10px black;
+  margin-top:4px;
+}
+.feedback.ok{ color:#00ff7b; }
+.feedback.bad{ color:#ff4a4a; }
+
+/* NAV BUTTONS */
+.card-nav{
+  width:100%;
+  max-width:520px;
+  display:flex;
+  justify-content:space-between;
+  margin-top:4px;
+}
+
+.nav-btn{
+  flex:1;
+  padding:12px;
+  border-radius:12px;
+  border:none;
   font-size:18px;
-  font-weight:bold;
+  font-weight:900;
+  cursor:pointer;
+  color:white;
+  margin:0 6px;
+
+  background: linear-gradient(180deg,#3aa3e6,#157fb8);
+  box-shadow:0 6px 18px rgba(0,0,0,0.35);
 }
 
-.feedback.ok{ color:#b9ffb9; }
-.feedback.bad{ color:#ffb6b6; }
+.nav-btn.prev{ background: linear-gradient(180deg,#38c77a,#15884a); }
+.nav-btn.next{ background: linear-gradient(180deg,#ffae5a,#ff7a18); }
 
-/* Blast animation */
-@keyframes blast {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.25); box-shadow:0 0 25px rgba(255,255,0,1); }
-  100% { transform: scale(1); }
+/* slide logic */
+.slides{ display:flex; transition:0.45s ease-in-out; width:100%; }
+.slide{ min-width:100%; opacity:0; transform:translateX(30px); transition:opacity .45s, transform .45s; }
+.slide.active{ opacity:1; transform:translateX(0); }
+
+.filled{ color:#ffeb3b; font-weight:900; }
+
+/* FALLING EMOJIS */
+.emoji-fall{
+  position:fixed;
+  top:-40px;
+  font-size:40px;
+  pointer-events:none;
+  animation: fallAnim linear forwards;
 }
-.blast-effect{
-  animation: blast 0.45s ease-out;
+
+@keyframes fallAnim{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
 }
 </style>
 </head>
-
 <body>
 
-<!-- Background video -->
-<video autoplay muted loop playsinline id="bgVideo">
-  <source src="../assets/background.mp4" type="video/mp4">
-</video>
-
-<!-- ⭐ JERK-FREE SMOOTH LOOP FIX -->
-<script>
-const video = document.getElementById("bgVideo");
-video.addEventListener("ended", function() {
-  this.currentTime = 0.001;
-  this.play();
-});
-</script>
-
-<div id="overlay"></div>
-
-<!-- MAIN CONTENT -->
-<div class="stage">
+<div class="container">
 
   <div class="progress" id="progress">Question 1 of 5</div>
 
@@ -220,114 +195,130 @@ video.addEventListener("ended", function() {
 
       <!-- SLIDE 1 -->
       <section class="slide active">
-        <div class="image-row">
-          <button class="side-btn prev">←</button>
-          <img class="main-image" src="../assets/carrot.jpg">
-          <button class="side-btn next">→</button>
+        <div class="glass-card">
+
+          <img class="card-image" src="../assets/carrot.jpg">
+          <div class="question">1. Carrot is a __________</div>
+
+          <div class="options">
+            <button class="opt" data-correct="false"><img src="../assets/stem.jpg">Stem</button>
+            <button class="opt" data-correct="false"><img src="../assets/flower.jpg">Flower</button>
+            <button class="opt" data-correct="false"><img src="../assets/leaf.png">Leaf</button>
+            <button class="opt" data-correct="true"><img src="../assets/root.png">Root</button>
+          </div>
+
+          <div class="feedback"></div>
+
+          <div class="card-nav">
+            <button class="nav-btn prev">⬅ Previous</button>
+            <button class="nav-btn next">Next ➡</button>
+          </div>
+
         </div>
-
-        <div class="question">1. Carrot is a __________</div>
-
-        <div class="options">
-          <button class="opt" data-correct="false"><img src="../assets/stem.jpg">stem</button>
-          <button class="opt" data-correct="false"><img src="../assets/flower.jpg">flower</button>
-          <button class="opt" data-correct="false"><img src="../assets/leaf.png">leaf</button>
-          <button class="opt" data-correct="true"><img src="../assets/root.png">root</button>
-        </div>
-
-        <div class="feedback"></div>
       </section>
 
       <!-- SLIDE 2 -->
       <section class="slide">
-        <div class="image-row">
-          <button class="side-btn prev">←</button>
-          <img class="main-image" src="../assets/broccoli.png">
-          <button class="side-btn next">→</button>
+        <div class="glass-card">
+
+          <img class="card-image" src="../assets/broccoli.png">
+          <div class="question">2. Broccoli is a __________</div>
+
+          <div class="options">
+            <button class="opt" data-correct="false"><img src="../assets/stem.jpg">Stem</button>
+            <button class="opt" data-correct="false"><img src="../assets/root.png">Root</button>
+            <button class="opt" data-correct="true"><img src="../assets/flower.jpg">Flower</button>
+            <button class="opt" data-correct="false"><img src="../assets/leaf.png">Leaf</button>
+          </div>
+
+          <div class="feedback"></div>
+
+          <div class="card-nav">
+            <button class="nav-btn prev">⬅ Previous</button>
+            <button class="nav-btn next">Next ➡</button>
+          </div>
+
         </div>
-
-        <div class="question">2. Broccoli is a __________</div>
-
-        <div class="options">
-          <button class="opt" data-correct="false"><img src="../assets/stem.jpg">stem</button>
-          <button class="opt" data-correct="false"><img src="../assets/root.png">root</button>
-          <button class="opt" data-correct="true"><img src="../assets/flower.jpg">flower</button>
-          <button class="opt" data-correct="false"><img src="../assets/leaf.png">leaf</button>
-        </div>
-
-        <div class="feedback"></div>
       </section>
 
       <!-- SLIDE 3 -->
       <section class="slide">
-        <div class="image-row">
-          <button class="side-btn prev">←</button>
-          <img class="main-image" src="../assets/clothe.jpg">
-          <button class="side-btn next">→</button>
+        <div class="glass-card">
+
+          <img class="card-image" src="../assets/clothe.jpg">
+          <div class="question">3. We need __________ to make cloth.</div>
+
+          <div class="options">
+            <button class="opt" data-correct="true"><img src="../assets/fibre.jpg">Fibre</button>
+            <button class="opt" data-correct="false"><img src="../assets/gum.jpg">Gum</button>
+            <button class="opt" data-correct="false"><img src="../assets/rubber.jpg">Rubber</button>
+            <button class="opt" data-correct="false"><img src="../assets/paper.jpg">Paper</button>
+          </div>
+
+          <div class="feedback"></div>
+
+          <div class="card-nav">
+            <button class="nav-btn prev">⬅ Previous</button>
+            <button class="nav-btn next">Next ➡</button>
+          </div>
+
         </div>
-
-        <div class="question">3. We need __________ to make cloth.</div>
-
-        <div class="options">
-          <button class="opt" data-correct="true"><img src="../assets/fibre.jpg">fibre</button>
-          <button class="opt" data-correct="false"><img src="../assets/gum.jpg">gum</button>
-          <button class="opt" data-correct="false"><img src="../assets/rubber.jpg">rubber</button>
-          <button class="opt" data-correct="false"><img src="../assets/paper.jpg">paper</button>
-        </div>
-
-        <div class="feedback"></div>
       </section>
 
       <!-- SLIDE 4 -->
       <section class="slide">
-        <div class="image-row">
-          <button class="side-btn prev">←</button>
-          <img class="main-image" src="../assets/plants.jpg">
-          <button class="side-btn next">→</button>
+        <div class="glass-card">
+
+          <img class="card-image" src="../assets/plants.jpg">
+          <div class="question">4. Plants with weak stems that need support are called __________</div>
+
+          <div class="options">
+            <button class="opt" data-correct="false"><img src="../assets/trees.jpg">Trees</button>
+            <button class="opt" data-correct="true"><img src="../assets/climbers.jpg">Climbers</button>
+            <button class="opt" data-correct="false"><img src="../assets/herbs.jpg">Herbs</button>
+            <button class="opt" data-correct="false"><img src="../assets/shrubs.jpg">Shrubs</button>
+          </div>
+
+          <div class="feedback"></div>
+
+          <div class="card-nav">
+            <button class="nav-btn prev">⬅ Previous</button>
+            <button class="nav-btn next">Next ➡</button>
+          </div>
+
         </div>
-
-        <div class="question">4. Plants with weak stems that need support are called __________</div>
-
-        <div class="options">
-          <button class="opt" data-correct="false"><img src="../assets/trees.jpg">trees</button>
-          <button class="opt" data-correct="true"><img src="../assets/climbers.jpg">climbers</button>
-          <button class="opt" data-correct="false"><img src="../assets/herbs.jpg">herbs</button>
-          <button class="opt" data-correct="false"><img src="../assets/shrubs.jpg">shrubs</button>
-        </div>
-
-        <div class="feedback"></div>
       </section>
 
       <!-- SLIDE 5 -->
       <section class="slide">
-        <div class="image-row">
-          <button class="side-btn prev">←</button>
-          <img class="main-image" src="../assets/mint.jpg">
-          <button class="side-btn next">→</button>
+        <div class="glass-card">
+
+          <img class="card-image" src="../assets/mint.jpg">
+          <div class="question">5. Mint is an example of a __________</div>
+
+          <div class="options">
+            <button class="opt" data-correct="false"><img src="../assets/climbers.jpg">Climber</button>
+            <button class="opt" data-correct="true"><img src="../assets/herbs.jpg">Herb</button>
+            <button class="opt" data-correct="false"><img src="../assets/plants.jpg">Creeper</button>
+            <button class="opt" data-correct="false"><img src="../assets/shrubs.jpg">Shrub</button>
+          </div>
+
+          <div class="feedback"></div>
+
+          <div class="card-nav">
+            <button class="nav-btn prev">⬅ Previous</button>
+            <button class="nav-btn next">Next ➡</button>
+          </div>
+
         </div>
-
-        <div class="question">5. Mint is an example of a __________</div>
-
-        <div class="options">
-          <button class="opt" data-correct="false"><img src="../assets/climbers.jpg">climber</button>
-          <button class="opt" data-correct="true"><img src="../assets/herbs.jpg">herb</button>
-          <button class="opt" data-correct="false"><img src="../assets/plants.jpg">creeper</button>
-          <button class="opt" data-correct="false"><img src="../assets/shrubs.jpg">shrub</button>
-        </div>
-
-        <div class="feedback"></div>
       </section>
 
     </div>
   </div>
 </div>
 
-<!-- Sounds -->
 <audio id="correctSound" src="../assets/success-340660.mp3"></audio>
 <audio id="wrongSound" src="../assets/error-126627.mp3"></audio>
-
-<!-- Confetti -->
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0"></script>
 
 <script>
 let index = 0;
@@ -335,31 +326,51 @@ const slides = document.querySelectorAll(".slide");
 const slidesContainer = document.getElementById("slides");
 const total = slides.length;
 
+/* EMOJI MAP */
+const EMOJI = {
+  0: "🥕",
+  1: "🌸",
+  2: "🧵",
+  3: "🍃",
+  4: "🌿"
+};
+
+function dropEmojis(q){
+  for(let i=0;i<25;i++){
+    let e = document.createElement("div");
+    e.className = "emoji-fall";
+    e.textContent = EMOJI[q];
+
+    e.style.left = Math.random()*100 + "vw";
+    e.style.animationDuration = (1.8 + Math.random()*1) + "s";
+
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),2500);
+  }
+}
+
 function updateUI(){
   slides.forEach(s => s.classList.remove("active"));
   slides[index].classList.add("active");
-
   slidesContainer.style.transform = `translateX(${-index * 100}%)`;
-  document.getElementById("progress").textContent =
-    `Question ${index+1} of ${total}`;
+  document.getElementById("progress").textContent = 
+      `Question ${index+1} of ${total}`;
 }
 
-/* Navigation buttons */
-document.querySelectorAll(".side-btn.prev").forEach(btn=>{
-  btn.onclick = ()=>{ if(index>0){ index--; updateUI(); } };
-});
-document.querySelectorAll(".side-btn.next").forEach(btn=>{
-  btn.onclick = ()=>{ if(index<total-1){ index++; updateUI(); } };
-});
+document.querySelectorAll(".nav-btn.prev").forEach(btn =>
+  btn.onclick = ()=>{ if(index>0){ index--; updateUI(); } }
+);
+document.querySelectorAll(".nav-btn.next").forEach(btn =>
+  btn.onclick = ()=>{ if(index<total-1){ index++; updateUI(); } }
+);
 
-/* Option click */
 document.querySelectorAll(".opt").forEach(opt=>{
   opt.onclick = ()=>{
 
     const correct = opt.dataset.correct === "true";
     const opts = opt.parentElement.querySelectorAll(".opt");
     const fb = opt.parentElement.nextElementSibling;
-    const questionEl = opt.closest(".slide").querySelector(".question");
+    const qEl = opt.closest(".slide").querySelector(".question");
     const answerText = opt.textContent.trim();
 
     opts.forEach(o=>o.classList.remove("correct","wrong","blast-effect"));
@@ -370,23 +381,14 @@ document.querySelectorAll(".opt").forEach(opt=>{
       fb.className = "feedback ok";
       correctSound.play();
 
-      /* Fill the blank */
-      questionEl.innerHTML = questionEl.innerHTML.replace(
-        "__________",
-        `<span class="filled">${answerText}</span>`
+      /* Falling emoji animation */
+      dropEmojis(index);
+
+      qEl.innerHTML = qEl.innerHTML.replace("__________", 
+        `<span class='filled'>${answerText}</span>`
       );
 
-      /* Confetti */
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 }
-      });
-
-      /* Auto-next */
-      setTimeout(()=>{
-        if(index<total-1){ index++; updateUI(); }
-      },700);
+      setTimeout(()=>{ if(index<total-1){ index++; updateUI(); } },700);
 
     } else {
       opt.classList.add("wrong");
